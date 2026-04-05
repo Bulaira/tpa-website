@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TPA Assessment</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    .page {
+      display: none;
+      padding: 30px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .timer {
+      position: fixed;
+      top: 10px;
+      right: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .question {
+      margin-bottom: 30px;
+    }
+
+    .choices button {
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      cursor: pointer;
+    }
+
+    .selected {
+      background: gray;
+      color: white;
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="timer">Time: <span id="time">0</span>s</div>
+
+<!-- PAGE 1: WELCOME -->
+<div class="page active" id="page1">
+  <h1>Triad Personality Assessment</h1>
+  <p>This assessment helps identify your work style and behavior.</p>
+  <button class="btn" onclick="nextPage()">Start</button>
+</div>
+
+<!-- PAGE 2: CONSENT -->
+<div class="page" id="page2">
+  <h2>Consent & Privacy</h2>
+  <p>By continuing, you agree to participate voluntarily.</p>
+  <button class="btn" onclick="nextPage()">Agree & Continue</button>
+</div>
+
+<!-- PAGE 3: QUESTION -->
+<div class="page" id="page3">
+
+  <div class="question">
+    <p>A. I quickly organize tasks and move into action.</p>
+    <p>B. I think several steps ahead.</p>
+    <p>C. I support team harmony.</p>
+
+    <h4>MOST LIKE YOU</h4>
+    <div class="choices" data-group="most1">
+      <button onclick="select(this, 'most1', 'A')">A</button>
+      <button onclick="select(this, 'most1', 'B')">B</button>
+      <button onclick="select(this, 'most1', 'C')">C</button>
+    </div>
+
+    <h4>LEAST LIKE YOU</h4>
+    <div class="choices" data-group="least1">
+      <button onclick="select(this, 'least1', 'A')">A</button>
+      <button onclick="select(this, 'least1', 'B')">B</button>
+      <button onclick="select(this, 'least1', 'C')">C</button>
+    </div>
+  </div>
+
+  <button class="btn" onclick="nextPage()">Next</button>
+
+</div>
+
+<!-- PAGE 4: RESULT -->
+<div class="page" id="page4">
+  <h2>Your Results</h2>
+  <p id="result"></p>
+</div>
+
+<script>
+let currentPage = 1;
+let scores = {A:0, B:0, C:0};
+
+// TIMER
+let seconds = 0;
+setInterval(() => {
+  seconds++;
+  document.getElementById("time").innerText = seconds;
+}, 1000);
+
+// PAGE NAVIGATION
+function nextPage() {
+  document.getElementById("page" + currentPage).classList.remove("active");
+  currentPage++;
+
+  if(currentPage === 4){
+    showResults();
+  }
+
+  document.getElementById("page" + currentPage).classList.add("active");
+}
+
+// SELECT FUNCTION
+function select(button, group, value) {
+
+  let buttons = document.querySelectorAll(`[data-group="${group}"] button`);
+  buttons.forEach(btn => btn.classList.remove("selected"));
+
+  button.classList.add("selected");
+
+  // SCORE LOGIC
+  if(group.includes("most")){
+    scores[value] += 2;
+  } else {
+    scores[value] -= 1;
+  }
+}
+
+// SHOW RESULTS
+function showResults(){
+  document.getElementById("result").innerText =
+    "A: " + scores.A + " | B: " + scores.B + " | C: " + scores.C;
+}
+</script>
+
+</body>
+</html>
